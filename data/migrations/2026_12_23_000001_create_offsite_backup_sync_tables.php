@@ -33,7 +33,7 @@ return new class extends Migration
         Schema::create('offsite_backup_sync_logs', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('server_id');
-            $table->unsignedInteger('backup_id')->unique();
+            $table->unsignedBigInteger('backup_id')->unique();
             $table->string('backup_uuid', 64);
             $table->string('provider', 32); // s3, b2, gdrive
             $table->enum('status', ['pending', 'uploading', 'synced', 'failed', 'skipped'])->default('pending');
